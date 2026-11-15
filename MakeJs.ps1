@@ -61,7 +61,7 @@ foreach($f in (Get-ChildItem ./svg -Filter "*.svg")){
     $code = "'$name':'"
     $strs = Get-Content $f.FullName
     for($i = 1; $i -lt $strs.Length - 1; $i++){
-        $code += $strs[$i].Replace("#000000","currentColor").Trim()
+        $code += $strs[$i].Replace("#000000","currentColor") -replace ' {2,}', ' '
     }
     $code += "',`r`n"
     $list += $code
